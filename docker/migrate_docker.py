@@ -19,7 +19,8 @@ def get_client():
     port = os.getenv("MONGO_PORT", "27017")
     user = os.environ["MONGO_USER"]
     pwd = os.environ["MONGO_PASSWORD"]
-    uri = f"mongodb://{quote_plus(user)}:{quote_plus(pwd)}@{host}:{port}/?authSource=admin"
+    auth_db = os.getenv("MONGO_AUTH_DB", "healthcare")
+    uri = f"mongodb://{quote_plus(user)}:{quote_plus(pwd)}@{host}:{port}/{DB_NAME}?authSource={auth_db}"
     return MongoClient(uri, serverSelectionTimeoutMS=10000)
 
 
